@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Torodo task</title>
+<style>
+body{margin:0;background:#fbf6e9;color:#24402c;font-family:Segoe UI,sans-serif}
+header{background:#2f6b45;color:#fff8e6;padding:20px}
+main{max-width:900px;margin:auto;padding:20px}
+button{background:#2f6b45;color:#fff;border:0;border-radius:20px;padding:12px 28px;font:inherit;cursor:pointer}
+pre{background:#fffdf7;border:2px solid #a9c8a0;border-radius:12px;padding:16px;overflow:auto}
+</style></head><body>
+<header><h1 id="t">Dairy report</h1></header>
+<main><button id="b">Run report</button><pre id="o">Press Run report.</pre></main>
+<script>
+b.onclick = async () => {
+  o.textContent = 'Working...';
+  try {
+    o.textContent = await (await fetch('/run')).text();
+    t.textContent = o.textContent.split('\n')[0];
+  } catch (e) { o.textContent = 'Java server is not running.'; }
+};
+</script></body></html>
